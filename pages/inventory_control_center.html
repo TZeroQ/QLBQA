@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trung Tâm Kiểm Soát Kho - ClothingStore Manager</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fclothingst3790back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Header Section -->
+    <header class="bg-surface border-b border-border sticky top-0 z-50">
+        <div class="px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo and Brand -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-8 h-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L4 8v16l12 6 12-6V8L16 2zm0 4l8 4v12l-8 4-8-4V10l8-4z"/>
+                            <circle cx="16" cy="16" r="4"/>
+                        </svg>
+                        <h1 class="text-xl font-semibold text-text-primary">ClothingStore Manager</h1>
+                    </div>
+                </div>
+
+                <!-- User Info and Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Role Badge -->
+                    <div class="status-badge bg-primary-100 text-primary-700">
+                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Quản lý kho
+                    </div>
+
+                    <!-- Notification Center -->
+                    <div class="relative">
+                        <button class="p-2 text-secondary-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-smooth">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4 19h10a2 2 0 002-2V7a2 2 0 00-2-2H4a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </button>
+                        <span class="absolute -top-1 -right-1 bg-error-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">7</span>
+                    </div>
+
+                    <!-- System Health -->
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-success-500 rounded-full animate-pulse-subtle"></div>
+                        <span class="text-sm text-secondary-600">Hệ thống hoạt động</span>
+                    </div>
+
+                    <!-- User Profile -->
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Profile" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        <span class="text-sm font-medium text-text-primary">Nguyễn Văn An</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-surface border-b border-border">
+        <div class="px-6">
+            <div class="flex space-x-8">
+                <a href="executive_operations_dashboard.html" class="flex items-center px-3 py-4 text-sm font-medium text-secondary-600 hover:text-primary-600 transition-smooth">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                    </svg>
+                    Bảng điều khiển
+                </a>
+                <a href="product_catalog_management.html" class="flex items-center px-3 py-4 text-sm font-medium text-secondary-600 hover:text-primary-600 transition-smooth">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+                    </svg>
+                    Quản lý sản phẩm
+                </a>
+                <a href="customer_relationship_management.html" class="flex items-center px-3 py-4 text-sm font-medium text-secondary-600 hover:text-primary-600 transition-smooth">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                    </svg>
+                    Quản lý khách hàng
+                </a>
+                <a href="order_processing_workflow.html" class="flex items-center px-3 py-4 text-sm font-medium text-secondary-600 hover:text-primary-600 transition-smooth">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                    </svg>
+                    Xử lý đơn hàng
+                </a>
+                <a href="inventory_control_center.html" class="flex items-center px-3 py-4 text-sm font-medium text-primary-600 border-b-2 border-primary-600">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                    Kiểm soát kho
+                </a>
+                <a href="user_administration_and_permissions.html" class="flex items-center px-3 py-4 text-sm font-medium text-secondary-600 hover:text-primary-600 transition-smooth">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2L3 7v11a1 1 0 001 1h12a1 1 0 001-1V7l-7-5zM8 15v-3a2 2 0 114 0v3H8z"/>
+                    </svg>
+                    Quản trị người dùng
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="p-6">
+        <!-- Page Header -->
+        <section class="mb-6">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-2xl font-semibold text-text-primary">Trung Tâm Kiểm Soát Kho</h2>
+                    <p class="text-secondary-600 mt-1">Quản lý tồn kho thời gian thực với cảnh báo tự động</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <!-- Barcode Scanner -->
+                    <button class="btn-secondary">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h1a1 1 0 010 2H4a1 1 0 01-1-1zM3 8a1 1 0 011-1h1a1 1 0 010 2H4a1 1 0 01-1-1zM3 12a1 1 0 011-1h1a1 1 0 010 2H4a1 1 0 01-1-1zM5 4a1 1 0 011-1h1a1 1 0 010 2H6a1 1 0 01-1-1zM5 8a1 1 0 011-1h1a1 1 0 010 2H6a1 1 0 01-1-1zM5 12a1 1 0 011-1h1a1 1 0 010 2H6a1 1 0 01-1-1zM9 4a1 1 0 011-1h1a1 1 0 010 2h-1a1 1 0 01-1-1zM9 8a1 1 0 011-1h1a1 1 0 010 2h-1a1 1 0 01-1-1zM9 12a1 1 0 011-1h1a1 1 0 010 2h-1a1 1 0 01-1-1zM13 4a1 1 0 011-1h1a1 1 0 010 2h-1a1 1 0 01-1-1zM13 8a1 1 0 011-1h1a1 1 0 010 2h-1a1 1 0 01-1-1zM13 12a1 1 0 011-1h1a1 1 0 010 2h-1a1 1 0 01-1-1z"/>
+                        </svg>
+                        Quét mã vạch
+                    </button>
+                    
+                    <!-- Export Button -->
+                    <button class="btn-secondary">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z"/>
+                        </svg>
+                        Xuất báo cáo
+                    </button>
+                    
+                    <!-- Refresh Button -->
+                    <button class="btn-primary">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                        </svg>
+                        Làm mới
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory Overview Widgets -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Total Products -->
+            <div class="card hover:shadow-hover transition-smooth">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-secondary-600">Tổng sản phẩm</p>
+                        <p class="text-2xl font-semibold text-text-primary font-data">2.847</p>
+                        <div class="flex items-center mt-2">
+                            <svg class="w-4 h-4 text-success-600 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L6.707 7.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-success-600 font-medium">+3.2%</span>
+                            <span class="text-sm text-secondary-500 ml-1">so với tháng trước</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-primary-100 rounded-lg">
+                        <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Low Stock Alerts -->
+            <div class="card hover:shadow-hover transition-smooth">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-secondary-600">Cảnh báo tồn kho thấp</p>
+                        <p class="text-2xl font-semibold text-text-primary font-data">23</p>
+                        <div class="flex items-center mt-2">
+                            <svg class="w-4 h-4 text-warning-600 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-warning-600 font-medium">Cần xử lý ngay</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-warning-100 rounded-lg">
+                        <svg class="w-6 h-6 text-warning-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Out of Stock -->
+            <div class="card hover:shadow-hover transition-smooth">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-secondary-600">Hết hàng</p>
+                        <p class="text-2xl font-semibold text-text-primary font-data">8</p>
+                        <div class="flex items-center mt-2">
+                            <svg class="w-4 h-4 text-error-600 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-error-600 font-medium">Cần nhập hàng</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-error-100 rounded-lg">
+                        <svg class="w-6 h-6 text-error-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Value -->
+            <div class="card hover:shadow-hover transition-smooth">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-secondary-600">Giá trị tồn kho</p>
+                        <p class="text-2xl font-semibold text-text-primary font-data">₫1.2B</p>
+                        <div class="flex items-center mt-2">
+                            <svg class="w-4 h-4 text-success-600 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.293 7.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L6.707 7.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-success-600 font-medium">+5.8%</span>
+                            <span class="text-sm text-secondary-500 ml-1">so với tháng trước</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-success-100 rounded-lg">
+                        <svg class="w-6 h-6 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Inventory Grid (Main Content) -->
+            <div class="lg:col-span-3">
+                <!-- Advanced Filters -->
+                <div class="card mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-text-primary">Bộ lọc nâng cao</h3>
+                        <button class="text-sm text-primary-600 hover:text-primary-700 transition-smooth">
+                            <svg class="w-4 h-4 mr-1 inline" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                            </svg>
+                            Đặt lại bộ lọc
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Category Filter -->
+                        <div>
+                            <label class="block text-sm font-medium text-secondary-700 mb-2">Danh mục</label>
+                            <select class="input-field">
+                                <option>Tất cả danh mục</option>
+                                <option>Áo thun</option>
+                                <option>Quần jean</option>
+                                <option>Áo khoác</option>
+                                <option>Váy</option>
+                                <option>Phụ kiện</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Stock Status Filter -->
+                        <div>
+                            <label class="block text-sm font-medium text-secondary-700 mb-2">Trạng thái tồn kho</label>
+                            <select class="input-field">
+                                <option>Tất cả trạng thái</option>
+                                <option>Còn hàng</option>
+                                <option>Tồn kho thấp</option>
+                                <option>Hết hàng</option>
+                                <option>Quá tồn kho</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Location Filter -->
+                        <div>
+                            <label class="block text-sm font-medium text-secondary-700 mb-2">Vị trí</label>
+                            <select class="input-field">
+                                <option>Tất cả vị trí</option>
+                                <option>Cửa hàng Quận 1</option>
+                                <option>Cửa hàng Quận 3</option>
+                                <option>Cửa hàng Quận 7</option>
+                                <option>Kho trung tâm</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Supplier Filter -->
+                        <div>
+                            <label class="block text-sm font-medium text-secondary-700 mb-2">Nhà cung cấp</label>
+                            <select class="input-field">
+                                <option>Tất cả nhà cung cấp</option>
+                                <option>Fashion Supplier A</option>
+                                <option>Textile Co. B</option>
+                                <option>Garment Ltd. C</option>
+                                <option>Style Import D</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Search and Bulk Actions -->
+                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-border">
+                        <div class="flex items-center space-x-3">
+                            <div class="relative">
+                                <input type="text" placeholder="Tìm kiếm sản phẩm..." class="input-field pl-10 w-64" />
+                                <svg class="w-5 h-5 text-secondary-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <!-- Bulk Operations -->
+                        <div class="flex items-center space-x-2">
+                            <button class="btn-secondary text-sm">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                </svg>
+                                Điều chỉnh hàng loạt
+                            </button>
+                            <button class="btn-secondary text-sm">
+                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                                    <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+                                </svg>
+                                Lập lịch kiểm kê
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stock Level Grid -->
+                <div class="card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-text-primary">Danh sách tồn kho</h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-secondary-600">Hiển thị 1-20 của 2,847 sản phẩm</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Table Header -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-secondary-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">
+                                        <input type="checkbox" class="rounded border-border" />
+                                    </th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Sản phẩm</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">SKU</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Tồn kho hiện tại</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Đã đặt trước</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Có sẵn</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Điểm đặt lại</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Trạng thái</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-surface divide-y divide-border">
+                                <!-- Product Row 1 -->
+                                <tr class="hover:bg-secondary-50 transition-smooth">
+                                    <td class="px-4 py-4">
+                                        <input type="checkbox" class="rounded border-border" />
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://images.pixabay.com/photos/2016/12/06/09/31/blank-1886001_960_720.png" alt="Áo thun nam" class="w-10 h-10 rounded-lg object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            <div>
+                                                <p class="text-sm font-medium text-text-primary">Áo thun nam basic</p>
+                                                <p class="text-xs text-secondary-600">Size M, Màu đen</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-text-primary">TSH-M-BLK-001</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-text-primary">45</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-secondary-600">12</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-text-primary">33</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-secondary-600">20</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="status-badge status-success">Còn hàng</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-primary-600 hover:text-primary-700 transition-smooth">
+                                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                                </svg>
+                                            </button>
+                                            <button class="text-secondary-600 hover:text-secondary-700 transition-smooth">
+                                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Product Row 2 -->
+                                <tr class="hover:bg-secondary-50 transition-smooth">
+                                    <td class="px-4 py-4">
+                                        <input type="checkbox" class="rounded border-border" />
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Quần jean nữ" class="w-10 h-10 rounded-lg object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            <div>
+                                                <p class="text-sm font-medium text-text-primary">Quần jean nữ skinny</p>
+                                                <p class="text-xs text-secondary-600">Size 28, Màu xanh</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-text-primary">JEA-28-BLU-002</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-text-primary">8</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-secondary-600">3</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-text-primary">5</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-secondary-600">15</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="status-badge status-warning">Tồn kho thấp</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-primary-600 hover:text-primary-700 transition-smooth">
+                                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                                </svg>
+                                            </button>
+                                            <button class="text-secondary-600 hover:text-secondary-700 transition-smooth">
+                                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Product Row 3 -->
+                                <tr class="hover:bg-secondary-50 transition-smooth">
+                                    <td class="px-4 py-4">
+                                        <input type="checkbox" class="rounded border-border" />
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=400&q=80" alt="Áo khoác hoodie" class="w-10 h-10 rounded-lg object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            <div>
+                                                <p class="text-sm font-medium text-text-primary">Áo khoác hoodie</p>
+                                                <p class="text-xs text-secondary-600">Size L, Màu xám</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-text-primary">HOD-L-GRY-003</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-text-primary">0</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-secondary-600">0</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-text-primary">0</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="text-sm font-data text-secondary-600">10</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <span class="status-badge status-error">Hết hàng</span>
+                                    </td>
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center space-x-2">
+                                            <button class="text-primary-600 hover:text-primary-700 transition-smooth">
+                                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                                </svg>
+                                            </button>
+                                            <button class="text-secondary-600 hover:text-secondary-700 transition-smooth">
+                                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="flex items-center justify-between mt-4 pt-4 border-t border-border">
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1 text-sm border border-border rounded hover:bg-secondary-50 transition-smooth">Trước</button>
+                            <button class="px-3 py-1 text-sm bg-primary text-white rounded">1</button>
+                            <button class="px-3 py-1 text-sm border border-border rounded hover:bg-secondary-50 transition-smooth">2</button>
+                            <button class="px-3 py-1 text-sm border border-border rounded hover:bg-secondary-50 transition-smooth">3</button>
+                            <span class="text-sm text-secondary-600">...</span>
+                            <button class="px-3 py-1 text-sm border border-border rounded hover:bg-secondary-50 transition-smooth">143</button>
+                            <button class="px-3 py-1 text-sm border border-border rounded hover:bg-secondary-50 transition-smooth">Sau</button>
+                        </div>
+                        <div class="text-sm text-secondary-600">
+                            Trang 1 của 143
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Integration Status -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4">Trạng thái tích hợp</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-success-500 rounded-full"></div>
+                                <span class="text-sm text-text-primary">POS Terminal</span>
+                            </div>
+                            <span class="status-badge status-success">Đồng bộ</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-success-500 rounded-full"></div>
+                                <span class="text-sm text-text-primary">WMS</span>
+                            </div>
+                            <span class="status-badge status-success">Hoạt động</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-warning-500 rounded-full"></div>
+                                <span class="text-sm text-text-primary">Supplier Portal</span>
+                            </div>
+                            <span class="status-badge status-warning">Chậm trễ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-text-primary">Giao dịch gần đây</h3>
+                        <button class="text-sm text-primary-600 hover:text-primary-700 transition-smooth">Xem tất cả</button>
+                    </div>
+                    <div class="space-y-3 max-h-64 overflow-y-auto">
+                        <!-- Inbound Transaction -->
+                        <div class="flex items-start space-x-3 p-3 bg-success-50 rounded-lg">
+                            <div class="w-8 h-8 bg-success-100 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.293 7.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L6.707 7.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm text-text-primary font-medium">Nhập hàng</p>
+                                <p class="text-xs text-secondary-600">Áo thun nam - 50 sản phẩm</p>
+                                <p class="text-xs text-secondary-500">5 phút trước</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Outbound Transaction -->
+                        <div class="flex items-start space-x-3 p-3 bg-error-50 rounded-lg">
+                            <div class="w-8 h-8 bg-error-100 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-error-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M14.707 12.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 14.586V3a1 1 0 012 0v11.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm text-text-primary font-medium">Xuất hàng</p>
+                                <p class="text-xs text-secondary-600">Đơn hàng #DH-001234 - 3 sản phẩm</p>
+                                <p class="text-xs text-secondary-500">12 phút trước</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Adjustment Transaction -->
+                        <div class="flex items-start space-x-3 p-3 bg-warning-50 rounded-lg">
+                            <div class="w-8 h-8 bg-warning-100 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-warning-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm text-text-primary font-medium">Điều chỉnh</p>
+                                <p class="text-xs text-secondary-600">Quần jean nữ - Lỗi đếm: -2</p>
+                                <p class="text-xs text-secondary-500">25 phút trước</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Stock Alerts -->
+                <div class="card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-text-primary">Cảnh báo tồn kho</h3>
+                        <span class="status-badge bg-warning-100 text-warning-600">23 cảnh báo</span>
+                    </div>
+                    <div class="space-y-3 max-h-64 overflow-y-auto">
+                        <div class="flex items-center justify-between p-3 bg-warning-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-warning-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-text-primary">Quần jean nữ</p>
+                                    <p class="text-xs text-secondary-600">Còn 5/15 sản phẩm</p>
+                                </div>
+                            </div>
+                            <button class="btn-primary text-xs px-2 py-1">Đặt hàng</button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-error-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-error-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-text-primary">Áo khoác hoodie</p>
+                                    <p class="text-xs text-secondary-600">Hết hàng</p>
+                                </div>
+                            </div>
+                            <button class="btn-primary text-xs px-2 py-1">Nhập ngay</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-text-primary mb-4">Thao tác nhanh</h3>
+                    <div class="space-y-2">
+                        <button class="w-full btn-primary text-sm">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/>
+                            </svg>
+                            Nhập hàng mới
+                        </button>
+                        <button class="w-full btn-secondary text-sm">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+                            </svg>
+                            Kiểm kê tồn kho
+                        </button>
+                        <button class="w-full btn-secondary text-sm">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z"/>
+                            </svg>
+                            Xuất báo cáo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-border mt-12">
+        <div class="px-6 py-4">
+            <div class="flex items-center justify-between">
+                <p class="text-sm text-secondary-600">© 2025 ClothingStore Manager. Tất cả quyền được bảo lưu.</p>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-secondary-600">Phiên bản 2.1.0</span>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-success-500 rounded-full"></div>
+                        <span class="text-sm text-secondary-600">Hệ thống ổn định</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bulk Operations Modal (Hidden by default) -->
+    <div id="bulkModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-lg shadow-modal max-w-md w-full p-6">
+                <h3 class="text-lg font-semibold text-text-primary mb-4">Điều chỉnh hàng loạt</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-secondary-700 mb-2">Loại điều chỉnh</label>
+                        <select class="input-field">
+                            <option>Cập nhật điểm đặt lại</option>
+                            <option>Điều chỉnh số lượng</option>
+                            <option>Thay đổi vị trí</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-secondary-700 mb-2">Giá trị mới</label>
+                        <input type="number" class="input-field" placeholder="Nhập giá trị..." />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-secondary-700 mb-2">Lý do</label>
+                        <textarea class="input-field" rows="3" placeholder="Nhập lý do điều chỉnh..."></textarea>
+                    </div>
+                </div>
+                <div class="flex space-x-3 mt-6">
+                    <button class="btn-primary flex-1" onclick="document.getElementById('bulkModal').classList.add('hidden')">
+                        Áp dụng
+                    </button>
+                    <button class="btn-secondary flex-1" onclick="document.getElementById('bulkModal').classList.add('hidden')">
+                        Hủy
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Bulk operations
+        document.querySelector('[data-action="bulk-adjust"]')?.addEventListener('click', function() {
+            document.getElementById('bulkModal').classList.remove('hidden');
+        });
+
+        // Real-time updates simulation
+        setInterval(function() {
+            const elements = document.querySelectorAll('.animate-pulse-subtle');
+            elements.forEach(el => {
+                el.style.opacity = el.style.opacity === '0.8' ? '1' : '0.8';
+            });
+        }, 2000);
+
+        // Auto-refresh inventory data every 30 seconds
+        setInterval(function() {
+            console.log('Refreshing inventory data...');
+            // Simulate data refresh
+        }, 30000);
+
+        // Filter functionality
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', function() {
+                console.log('Filter changed:', this.value);
+                // Implement filter logic
+            });
+        });
+
+        // Search functionality
+        document.querySelector('input[placeholder="Tìm kiếm sản phẩm..."]')?.addEventListener('input', function(e) {
+            console.log('Search query:', e.target.value);
+            // Implement search logic
+        });
+    </script>
+</body>
+</html>
